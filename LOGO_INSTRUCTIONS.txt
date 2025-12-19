@@ -1,0 +1,61 @@
+# LOGO SETUP INSTRUCTIONS
+
+## The logo image you shared needs to be saved properly!
+
+### Steps to Add Your Logo:
+
+1. **Download/Save the circular Divya Yatra logo image**
+   
+2. **Save it as:** `d:\divya-yatra\public\logo.png`
+   - Make sure it's in PNG format
+   - Must be in the `public` folder
+   - Must be named exactly `logo.png`
+
+3. **Update the Logo Component:**
+   
+   Open `components/site/logo.tsx` and replace the content with:
+
+```tsx
+import Link from 'next/link'
+import Image from 'next/image'
+
+export function Logo({ className = '' }: { className?: string }) {
+  return (
+    <Link href="/" className={`flex items-center space-x-3 ${className}`}>
+      <Image 
+        src="/logo.png" 
+        alt="Divya Yatra Logo" 
+        width={56}
+        height={56}
+        className="object-contain"
+        priority
+      />
+      <div className="flex flex-col">
+        <span className="font-bold text-xl leading-tight text-foreground">Divya Yatra</span>
+        <span className="text-xs text-muted-foreground">Sacred Journeys</span>
+      </div>
+    </Link>
+  )
+}
+```
+
+4. **Restart the dev server:**
+   ```powershell
+   npm run dev
+   ```
+
+---
+
+## Current Status:
+- ✅ Using temporary Om symbol (🕉️) as fallback
+- ⏳ Waiting for logo.png to be saved in public folder
+
+---
+
+## Alternative: Use SVG format
+
+If you have SVG version, save as `public/logo.svg` and use `src="/logo.svg"` instead.
+
+---
+
+**Your logo will appear once the file is saved in the correct location!**
