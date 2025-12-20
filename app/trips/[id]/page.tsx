@@ -9,9 +9,10 @@ import { format } from 'date-fns'
 import Link from 'next/link'
 import { BookingForm } from '@/components/booking/booking-form'
 
-export default async function TripDetailPage({ params }: { params: { id: string } }) {
+export default async function TripDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const supabase = await createClient()
   const user = await getUser()
+  const { id } = await params
 
   const { data: trip } = await supabase
     .from('trips')
@@ -20,7 +21,7 @@ export default async function TripDetailPage({ params }: { params: { id: string 
       itinerary (*),
       pickup_points (*)
     `)
-    .eq('id', params.id)
+    .eq('id', id)
     .single()
 
   if (!trip) {
