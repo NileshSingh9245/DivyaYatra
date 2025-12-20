@@ -27,31 +27,22 @@ export default function BookingsManagerPage() {
   const fetchBookings = async () => {
     setLoading(true)
     
-    // Try simpler query first to see if bookings exist
-    const { data: simpleData, error: simpleError } = await supabase
-      .from('bookings')
-      .select('*')
-      .order('created_at', { ascending: false })
-    
-    console.log('Simple query result:', { count: simpleData?.length, error: simpleError })
-    
-    // Then try with joins
+    // Fetch bookings with proper foreign key syntax
     const { data, error } = await supabase
       .from('bookings')
       .select(`
         *,
-        profiles!bookings_user_id_fkey (name, email, phone),
-        trips!bookings_trip_id_fkey (title, holy_place, start_date)
+        user:profiles!user_id(name, email, phone),
+        trip:trips!trip_id(title, holy_place, start_date)
       `)
       .order('created_at', { ascending: false })
 
-    console.log('Fetch bookings with joins:', { data, error })
+    console.log('Bookings data:', JSON.stringify(data, null, 2))
+    console.log('Bookings error:', error)
     
     if (error) {
       console.error('Error fetching bookings:', error)
       toast.error(`Failed to fetch bookings: ${error.message}`)
-      // Fallback to simple data if joins fail
-      if (simpleData) setBookings(simpleData)
     } else if (data) {
       console.log(`Found ${data.length} bookings`)
       setBookings(data)
@@ -130,22 +121,22 @@ export default function BookingsManagerPage() {
                     <TableRow key={booking.id}>
                       <TableCell>
                         <div>
-                          <p className="font-medium">{booking.profiles?.name}</p>
-                          <p className="text-sm text-muted-foreground">{booking.profiles?.email}</p>
+                          <p className="font-medium">{booking.user?.name || 'N/A'}</p>
+                          <p className="text-sm text-muted-foreground">{booking.user?.email || 'N/A'}</p>
                         </div>
                       </TableCell>
                       <TableCell>
                         <div>
-                          <p className="font-medium">{booking.trips?.title}</p>
+                          <p className="font-medium">{booking.trip?.title || 'N/A'}</p>
                           <p className="text-sm text-muted-foreground">
-                            {format(new Date(booking.trips?.start_date), 'MMM dd, yyyy')}
+                            {booking.trip?.start_date ? format(new Date(booking.trip.start_date), 'MMM dd, yyyy') : 'N/A'}
                           </p>
                         </div>
                       </TableCell>
                       <TableCell>{booking.number_of_seats}</TableCell>
                       <TableCell>₹{booking.total_amount.toLocaleString()}</TableCell>
                       <TableCell className="text-sm">
-                        {format(new Date(booking.created_at), 'MMM dd, yyyy')}
+                        {booking.created_at ? format(new Date(booking.created_at), 'MMM dd, yyyy') : 'N/A'}
                       </TableCell>
                       <TableCell>
                         <Badge
@@ -213,16 +204,16 @@ export default function BookingsManagerPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <h3 className="font-semibold mb-2">User Information</h3>
-                  <p className="text-sm"><strong>Name:</strong> {selectedBooking.profiles?.name}</p>
-                  <p className="text-sm"><strong>Email:</strong> {selectedBooking.profiles?.email}</p>
-                  <p className="text-sm"><strong>Phone:</strong> {selectedBooking.profiles?.phone || 'N/A'}</p>
+                  <p className="text-sm"><strong>Name:</strong> {selectedBooking.user?.name || 'N/A'}</p>
+                  <p className="text-sm"><strong>Email:</strong> {selectedBooking.user?.email || 'N/A'}</p>
+                  <p className="text-sm"><strong>Phone:</strong> {selectedBooking.user?.phone || 'N/A'}</p>
                 </div>
                 <div>
                   <h3 className="font-semibold mb-2">Trip Information</h3>
-                  <p className="text-sm"><strong>Trip:</strong> {selectedBooking.trips?.title}</p>
-                  <p className="text-sm"><strong>Place:</strong> {selectedBooking.trips?.holy_place}</p>
+                  <p className="text-sm"><strong>Trip:</strong> {selectedBooking.trip?.title || 'N/A'}</p>
+                  <p className="text-sm"><strong>Place:</strong> {selectedBooking.trip?.holy_place || 'N/A'}</p>
                   <p className="text-sm">
-                    <strong>Date:</strong> {format(new Date(selectedBooking.trips?.start_date), 'MMM dd, yyyy')}
+                    <strong>Date:</strong> {selectedBooking.trip?.start_date ? format(new Date(selectedBooking.trip.start_date), 'MMM dd, yyyy') : 'N/A'}
                   </p>
                 </div>
               </div>
