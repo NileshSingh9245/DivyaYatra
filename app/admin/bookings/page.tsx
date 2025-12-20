@@ -26,16 +26,37 @@ export default function BookingsManagerPage() {
 
   const fetchBookings = async () => {
     setLoading(true)
+    
+    // Try simpler query first to see if bookings exist
+    const { data: simpleData, error: simpleError } = await supabase
+      .from('bookings')
+      .select('*')
+      .order('created_at', { ascending: false })
+    
+    console.log('Simple query result:', { count: simpleData?.length, error: simpleError })
+    
+    // Then try with joins
     const { data, error } = await supabase
       .from('bookings')
       .select(`
         *,
-        profiles (name, email, phone),
-        trips (title, holy_place, start_date)
+        profiles!bookings_user_id_fkey (name, email, phone),
+        trips!bookings_trip_id_fkey (title, holy_place, start_date)
       `)
       .order('created_at', { ascending: false })
 
-    if (data) setBookings(data)
+    console.log('Fetch bookings with joins:', { data, error })
+    
+    if (error) {
+      console.error('Error fetching bookings:', error)
+      toast.error(`Failed to fetch bookings: ${error.message}`)
+      // Fallback to simple data if joins fail
+      if (simpleData) setBookings(simpleData)
+    } else if (data) {
+      console.log(`Found ${data.length} bookings`)
+      setBookings(data)
+    }
+    
     setLoading(false)
   }
 
