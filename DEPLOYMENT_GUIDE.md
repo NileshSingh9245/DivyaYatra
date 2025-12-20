@@ -5,6 +5,7 @@ Complete step-by-step guide to deploy Divya Yatra to production.
 ## Overview
 
 This guide covers:
+
 1. Supabase setup and configuration
 2. Database deployment
 3. Frontend deployment to Vercel
@@ -22,6 +23,7 @@ This guide covers:
 3. Sign up or login
 4. Click "New Project"
 5. Fill in details:
+
    - **Name**: divya-yatra (or your choice)
    - **Database Password**: Generate a strong password (SAVE THIS!)
    - **Region**: Choose closest to your users (e.g., Southeast Asia for India)
@@ -35,6 +37,7 @@ This guide covers:
 1. In your Supabase project dashboard
 2. Click Settings (gear icon) → API
 3. Copy these values:
+
    - **Project URL**: `https://xxxxx.supabase.co`
    - **anon/public key**: `eyJhbGc...` (long string)
 
@@ -55,6 +58,7 @@ This guide covers:
 
 1. Go to **Table Editor** in Supabase
 2. You should see these tables:
+
    - profiles
    - site_settings
    - trips
@@ -68,6 +72,7 @@ This guide covers:
 ### Step 5: Create Storage Buckets
 
 Already done via SQL in schema, verify:
+
 1. Go to **Storage** in Supabase
 2. Check buckets exist:
    - payment-proofs
@@ -82,12 +87,14 @@ Already done via SQL in schema, verify:
 ### Step 1: Prepare Code
 
 1. Ensure all code is committed to Git:
+
 ```bash
 git add .
 git commit -m "Ready for deployment"
 ```
 
 2. Push to GitHub:
+
 ```bash
 git push origin main
 ```
@@ -97,33 +104,39 @@ git push origin main
 #### Option A: Using Vercel CLI
 
 1. Install Vercel CLI:
+
 ```bash
 npm i -g vercel
 ```
 
 2. Login:
+
 ```bash
 vercel login
 ```
 
 3. Deploy:
+
 ```bash
 vercel
 ```
 
 4. Follow prompts:
+
    - Link to existing project? **N**
    - Project name: **divya-yatra**
-   - Directory: **./  ** (current directory)
+   - Directory: **./ ** (current directory)
    - Override settings? **N**
 
 5. Add environment variables:
+
 ```bash
 vercel env add NEXT_PUBLIC_SUPABASE_URL
 vercel env add NEXT_PUBLIC_SUPABASE_ANON_KEY
 ```
 
 6. Deploy to production:
+
 ```bash
 vercel --prod
 ```
@@ -134,18 +147,21 @@ vercel --prod
 2. Click "Add New Project"
 3. Import your GitHub repository
 4. Configure:
+
    - **Framework Preset**: Next.js
    - **Root Directory**: ./
    - **Build Command**: (leave default)
    - **Output Directory**: (leave default)
 
 5. Add Environment Variables:
+
    - Click "Environment Variables"
    - Add:
+
      ```
      Name: NEXT_PUBLIC_SUPABASE_URL
      Value: https://xxxxx.supabase.co
-     
+
      Name: NEXT_PUBLIC_SUPABASE_ANON_KEY
      Value: eyJhbGc...
      ```
@@ -156,6 +172,7 @@ vercel --prod
 ### Step 3: Get Your URL
 
 After deployment:
+
 - Vercel provides a URL: `https://divya-yatra.vercel.app`
 - Or your custom domain if configured
 
@@ -170,11 +187,12 @@ After deployment:
 3. Create account with your email
 4. Go to Supabase SQL Editor
 5. Run:
+
 ```sql
 UPDATE profiles
 SET role = 'admin'
 WHERE id = (
-  SELECT id FROM auth.users 
+  SELECT id FROM auth.users
   WHERE email = 'your-actual-email@example.com'
 );
 ```
@@ -187,6 +205,7 @@ WHERE id = (
 1. Login as admin
 2. Go to Admin Dashboard → Website Manager
 3. Update:
+
    - Hero title and subtitle
    - About content
    - Contact information
@@ -206,6 +225,7 @@ WHERE id = (
 1. Go to Admin Dashboard → Trip Manager
 2. Click "Create Trip"
 3. Fill in sample trip details:
+
    - Title: "Test Pilgrimage"
    - Place: "Test Location"
    - Dates: Next month
@@ -295,16 +315,18 @@ WHERE id = (
 
 1. Buy domain from any provider (GoDaddy, Namecheap, etc.)
 2. In Vercel Dashboard:
+
    - Go to your project
    - Settings → Domains
    - Add your domain: `divyayatra.com`
 
 3. Add DNS records (from your domain provider):
+
    ```
    Type: A
    Name: @
    Value: 76.76.21.21
-   
+
    Type: CNAME
    Name: www
    Value: cname.vercel-dns.com
@@ -320,12 +342,14 @@ WHERE id = (
 ### Build Fails on Vercel
 
 **Check**:
+
 - All dependencies in package.json
 - No TypeScript errors
 - Environment variables set
 - Build logs for specific error
 
 **Fix**:
+
 ```bash
 # Run build locally first
 npm run build
@@ -338,23 +362,27 @@ git push origin main
 ### Database Connection Error
 
 **Check**:
+
 - Supabase URL correct
 - Anon key correct
 - No extra spaces in env variables
 - Supabase project is active
 
 **Fix**:
+
 - Verify credentials in Vercel settings
 - Re-deploy after updating
 
 ### Admin Access Not Working
 
 **Check**:
+
 - SQL to update role ran successfully
 - Used correct email
 - Cleared browser cache
 
 **Fix**:
+
 ```sql
 -- Check current role
 SELECT * FROM profiles WHERE email = 'your@email.com';
@@ -366,11 +394,13 @@ UPDATE profiles SET role = 'admin' WHERE email = 'your@email.com';
 ### Images Not Loading
 
 **Check**:
+
 - Images uploaded to Supabase Storage
 - Bucket is public
 - URLs correct
 
 **Fix**:
+
 - Re-upload images
 - Check bucket policies
 - Use correct public URLs
@@ -395,6 +425,7 @@ UPDATE profiles SET role = 'admin' WHERE email = 'your@email.com';
 ### Monthly Tasks
 
 1. Update dependencies:
+
 ```bash
 npm update
 npm audit fix
@@ -411,10 +442,12 @@ npm audit fix
 ### When to Upgrade
 
 **Free Tier Limits**:
+
 - Supabase: 500MB database, 1GB storage
 - Vercel: 100GB bandwidth
 
 **Signs you need to upgrade**:
+
 - Database approaching 400MB
 - Consistent high traffic
 - Need more file storage
@@ -423,6 +456,7 @@ npm audit fix
 ### Upgrade Path
 
 1. Supabase Pro ($25/month):
+
    - 8GB database
    - 100GB storage
    - Better performance
@@ -439,6 +473,7 @@ npm audit fix
 ### Getting Help
 
 1. Check error logs:
+
    - Vercel: Function logs
    - Supabase: Logs & API sections
 
@@ -456,11 +491,13 @@ npm audit fix
 ### Regular Backups
 
 **Database**:
+
 1. Supabase Dashboard → Database → Backups
 2. Free tier: Daily automatic backups (7 days retention)
 3. Export important tables manually
 
 **Export SQL**:
+
 ```bash
 # From Supabase SQL Editor
 SELECT * FROM trips;
@@ -470,6 +507,7 @@ SELECT * FROM trips;
 ```
 
 **Code**:
+
 - Keep Git repository updated
 - Tag releases: `git tag v1.0.0`
 
@@ -480,6 +518,7 @@ SELECT * FROM trips;
 🎉 **Congratulations!** Your Divya Yatra platform is now live!
 
 **Next Steps**:
+
 1. Share with potential users
 2. Gather feedback
 3. Iterate and improve
@@ -492,4 +531,4 @@ SELECT * FROM trips;
 
 ---
 
-*Last Updated: December 2024*
+_Last Updated: December 2024_

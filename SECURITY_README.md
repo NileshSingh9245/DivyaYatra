@@ -12,6 +12,7 @@
 ## Before Pushing to GitHub
 
 Your `.gitignore` already excludes:
+
 - `.env*` (all environment files)
 - `node_modules/`
 - `.next/`
@@ -27,11 +28,13 @@ Your `.gitignore` already excludes:
 ## Credentials Location
 
 Real credentials should ONLY exist in:
+
 - Local `.env.local` file (gitignored)
 - Vercel environment variables (for production)
 - Team password manager (for sharing with team)
 
 **NEVER** in:
+
 - Git commits
 - GitHub repository
 - Documentation files

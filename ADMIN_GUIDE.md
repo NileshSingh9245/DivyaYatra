@@ -25,6 +25,7 @@ Complete guide for administrators to manage the Divya Yatra platform.
 ### Dashboard Overview
 
 The admin dashboard displays:
+
 - **Total Users**: Number of registered users
 - **Total Trips**: All trips created
 - **Pending Approvals**: Bookings awaiting review
@@ -38,43 +39,51 @@ The admin dashboard displays:
 **Location**: Admin Dashboard → Website Manager
 
 ### Purpose
+
 Control all public-facing website content without touching code.
 
 ### What You Can Manage
 
 #### Homepage Section
+
 - **Hero Title**: Main headline on homepage
 - **Hero Subtitle**: Supporting text under title
 - **About Title**: About section heading
 - **About Content**: Description of your services
 
 **How to Update**:
+
 1. Go to Website Manager
 2. Click "Homepage" tab
 3. Edit desired fields
 4. Click "Save Changes"
 
 #### Contact Information
+
 - Email address
 - Phone number
 - Office address
 
 **Steps**:
+
 1. Click "Contact" tab
 2. Update fields
 3. Save changes
 4. Contact page and footer will update automatically
 
 #### SEO Settings
+
 - Page title (appears in browser tab)
 - Meta description (for Google search results)
 
 **Best Practices**:
+
 - Keep title under 60 characters
 - Keep description 150-160 characters
 - Include keywords like "pilgrimage", "holy places", etc.
 
 #### Branding
+
 - Site logo URL
 - Footer copyright text
 
@@ -90,6 +99,7 @@ Control all public-facing website content without touching code.
 
 1. Click "Create Trip" button
 2. Fill in required information:
+
    - **Title**: e.g., "Char Dham Yatra 2024"
    - **Holy Place**: e.g., "Uttarakhand (4 Dhams)"
    - **Description**: Brief overview
@@ -108,6 +118,7 @@ Control all public-facing website content without touching code.
 ### Adding Itinerary
 
 After creating a trip:
+
 1. Note the Trip ID
 2. Go to Supabase Dashboard → Table Editor → itinerary
 3. Add day-wise schedule:
@@ -119,6 +130,7 @@ After creating a trip:
 ### Adding Pickup Points
 
 In Supabase → pickup_points table:
+
 1. Add entry for each pickup location
 2. Link to trip_id
 3. Set location name and time
@@ -150,6 +162,7 @@ Edit the trip and toggle "Registration Open" field.
 ### Reviewing Bookings
 
 #### View All Bookings
+
 - **All Bookings** tab: Complete list
 - **Pending** tab: Needs your review
 - **Approved** tab: Confirmed bookings
@@ -158,6 +171,7 @@ Edit the trip and toggle "Registration Open" field.
 #### Booking Details
 
 Click "View" icon to see:
+
 - User information (name, email, phone)
 - Trip details
 - Number of seats booked
@@ -175,6 +189,7 @@ Click "View" icon to see:
 5. Click "Approve" button
 
 **What Happens**:
+
 - Booking status → Approved
 - Seats are deducted from trip availability
 - User can now access group chat
@@ -187,6 +202,7 @@ Click "View" icon to see:
 3. Click "Reject" button
 
 **What Happens**:
+
 - Booking status → Rejected
 - Seats NOT deducted
 - User can resubmit with correct proof
@@ -207,6 +223,7 @@ Click "View" icon to see:
 ### Uploading Payment QR Code
 
 1. Create your payment QR code using:
+
    - Google Pay
    - PhonePe
    - Paytm
@@ -215,6 +232,7 @@ Click "View" icon to see:
 2. Take a clear screenshot
 
 3. In Payment Manager:
+
    - Click "Upload New QR Code"
    - Select your QR image file
    - Wait for upload to complete
@@ -258,6 +276,7 @@ For issues: contact us at +91 98765 43210
 ### Viewing Users
 
 See all registered users with:
+
 - Name
 - Email
 - Phone number
@@ -267,6 +286,7 @@ See all registered users with:
 ### Promoting to Admin
 
 To make someone an administrator:
+
 1. Find the user in the list
 2. Click "Make Admin" button
 3. Confirm the action
@@ -282,6 +302,7 @@ To make someone an administrator:
 ### User Statistics
 
 View:
+
 - Total registered users
 - Number of admins
 - Number of regular users
@@ -302,6 +323,7 @@ View:
 ### Planning Trips
 
 **Best Practices**:
+
 - Don't schedule overlapping trips
 - Leave buffer time between trips
 - Consider seasonal factors
@@ -345,21 +367,25 @@ View:
 ## Troubleshooting
 
 ### Can't Login to Admin
+
 - Verify your email is set as admin in database
 - Clear browser cache and cookies
 - Try incognito/private mode
 
 ### Booking Approvals Not Working
+
 - Check internet connection
 - Refresh the page
 - Verify you have admin role
 
 ### QR Code Not Uploading
+
 - Check file size (max 2MB)
 - Use JPG or PNG format
 - Verify Supabase storage is accessible
 
 ### Trip Not Appearing
+
 - Verify status is "Upcoming"
 - Check start date is in future
 - Ensure registration is open
@@ -369,6 +395,7 @@ View:
 ## Support & Help
 
 For technical issues:
+
 1. Check this guide first
 2. Review database schema documentation
 3. Check Supabase logs
@@ -380,4 +407,4 @@ For technical issues:
 
 ---
 
-*Last Updated: December 2024*
+_Last Updated: December 2024_

@@ -2,12 +2,17 @@ import { requireAuth, getUserProfile } from '@/lib/auth'
 import { createClient } from '@/lib/supabase/server'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { Calendar, Package, User, Clock } from 'lucide-react'
+import { Calendar, Package, User, Clock, CheckCircle } from 'lucide-react'
 import { format } from 'date-fns'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
+import { Alert, AlertDescription } from '@/components/ui/alert'
 
-export default async function UserDashboard() {
+export default async function UserDashboard({
+  searchParams,
+}: {
+  searchParams: { verified?: string }
+}) {
   await requireAuth()
   const profile = await getUserProfile()
   const supabase = await createClient()
@@ -27,6 +32,16 @@ export default async function UserDashboard() {
 
   return (
     <div className="container mx-auto px-4 py-12">
+      {/* Email Verification Success Message */}
+      {searchParams.verified === 'true' && (
+        <Alert className="mb-6 bg-green-50 border-green-200">
+          <CheckCircle className="h-4 w-4 text-green-600" />
+          <AlertDescription className="text-green-800">
+            ✅ Your email has been verified successfully! You can now book pilgrimages.
+          </AlertDescription>
+        </Alert>
+      )}
+
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-foreground mb-2">
           Welcome, {profile?.name}!

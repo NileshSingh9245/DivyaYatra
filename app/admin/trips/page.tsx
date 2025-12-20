@@ -12,13 +12,14 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { toast } from 'sonner'
 import { format } from 'date-fns'
-import { Plus, Edit, Trash2 } from 'lucide-react'
+import { Plus, Edit, Trash2, Upload } from 'lucide-react'
 
 export default function TripsManagerPage() {
   const [trips, setTrips] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [editingTrip, setEditingTrip] = useState<any>(null)
+  const [uploading, setUploading] = useState(false)
   const supabase = createClient()
 
   useEffect(() => {
@@ -36,9 +37,63 @@ export default function TripsManagerPage() {
     setLoading(false)
   }
 
+  const handleFileUpload = async (file: File) => {
+    if (!file) return null
+
+    // Validate file type
+    const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'application/pdf']
+    if (!validTypes.includes(file.type)) {
+      toast.error('Please upload JPG, PNG, or PDF files only')
+      return null
+    }
+
+    // Validate file size (5MB max)
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error('File size must be less than 5MB')
+      return null
+    }
+
+    setUploading(true)
+    try {
+      const fileExt = file.name.split('.').pop()
+      const fileName = `${Math.random().toString(36).substring(2)}-${Date.now()}.${fileExt}`
+      const filePath = `${fileName}`
+
+      const { error: uploadError } = await supabase.storage
+        .from('trip-images')
+        .upload(filePath, file)
+
+      if (uploadError) throw uploadError
+
+      const { data: { publicUrl } } = supabase.storage
+        .from('trip-images')
+        .getPublicUrl(filePath)
+
+      setUploading(false)
+      return publicUrl
+    } catch (error: any) {
+      setUploading(false)
+      toast.error('Failed to upload file: ' + error.message)
+      return null
+    }
+  }
+
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const formData = new FormData(e.currentTarget)
+
+    // Handle file upload if present
+    const fileInput = formData.get('thumbnail_file') as File
+    let thumbnailUrl = formData.get('thumbnail_url') as string
+
+    if (fileInput && fileInput.size > 0) {
+      const uploadedUrl = await handleFileUpload(fileInput)
+      if (uploadedUrl) {
+        thumbnailUrl = uploadedUrl
+      } else {
+        return // Stop if upload failed
+      }
+    }
 
     const tripData = {
       title: formData.get('title'),
@@ -50,7 +105,7 @@ export default function TripsManagerPage() {
       price: parseFloat(formData.get('price') as string),
       seat_limit: parseInt(formData.get('seat_limit') as string),
       seats_available: parseInt(formData.get('seats_available') as string),
-      thumbnail_url: formData.get('thumbnail_url'),
+      thumbnail_url: thumbnailUrl,
       registration_open: formData.get('registration_open') === 'true',
       status: formData.get('status'),
     }
@@ -212,13 +267,35 @@ export default function TripsManagerPage() {
                 </div>
 
                 <div className="col-span-2 space-y-2">
-                  <Label htmlFor="thumbnail_url">Thumbnail URL</Label>
+                  <Label htmlFor="thumbnail_file">Trip Image/Document (JPG or PDF)</Label>
+                  <div className="flex items-center gap-2">
+                    <Input
+                      id="thumbnail_file"
+                      name="thumbnail_file"
+                      type="file"
+                      accept=".jpg,.jpeg,.png,.pdf"
+                      className="flex-1"
+                    />
+                    {uploading && (
+                      <span className="text-sm text-muted-foreground">Uploading...</span>
+                    )}
+                  </div>
+                  <p className="text-xs text-muted-foreground">
+                    Upload a JPG, PNG, or PDF file (max 5MB). Leave empty to keep existing image.
+                  </p>
+                </div>
+
+                <div className="col-span-2 space-y-2">
+                  <Label htmlFor="thumbnail_url">Or Enter Image URL</Label>
                   <Input
                     id="thumbnail_url"
                     name="thumbnail_url"
                     defaultValue={editingTrip?.thumbnail_url}
-                    placeholder="/images/trip.jpg"
+                    placeholder="https://example.com/image.jpg or /images/trip.jpg"
                   />
+                  <p className="text-xs text-muted-foreground">
+                    Current: {editingTrip?.thumbnail_url || 'None'}
+                  </p>
                 </div>
 
                 <div className="space-y-2">
@@ -255,11 +332,14 @@ export default function TripsManagerPage() {
               </div>
 
               <div className="flex justify-end space-x-2">
-                <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
+                <Button type="button" variant="outline" onClick={() => {
+                  setDialogOpen(false)
+                  setEditingTrip(null)
+                }} disabled={uploading}>
                   Cancel
                 </Button>
-                <Button type="submit">
-                  {editingTrip ? 'Update' : 'Create'} Trip
+                <Button type="submit" disabled={uploading}>
+                  {uploading ? 'Uploading...' : editingTrip ? 'Update' : 'Create'} Trip
                 </Button>
               </div>
             </form>

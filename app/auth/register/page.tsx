@@ -45,21 +45,21 @@ export default function RegisterPage() {
             name,
             phone,
           },
+          emailRedirectTo: `${window.location.origin}/auth/callback`,
         },
       })
 
       if (error) throw error
 
-      // Update profile with phone
-      if (data.user) {
-        await supabase
-          .from('profiles')
-          .update({ phone })
-          .eq('id', data.user.id)
-      }
-
-      toast.success('Registration successful! Please login.')
-      router.push('/auth/login')
+      // Show success message about email verification
+      toast.success('Registration successful! Please check your email to verify your account.')
+      
+      // Don't redirect immediately - let user know to check email
+      setName('')
+      setEmail('')
+      setPassword('')
+      setConfirmPassword('')
+      setPhone('')
     } catch (error: any) {
       toast.error(error.message || 'Failed to register')
     } finally {

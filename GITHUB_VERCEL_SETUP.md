@@ -51,6 +51,7 @@ Check your GitHub repository page - you should see all your files!
 3. Click **"Add New Project"**
 4. Select your `divya-yatra` repository
 5. Configure:
+
    - **Framework Preset**: Next.js (auto-detected)
    - **Root Directory**: `./`
    - **Build Command**: (leave default)
@@ -58,6 +59,7 @@ Check your GitHub repository page - you should see all your files!
 
 6. **Add Environment Variables**:
    Click "Environment Variables" and add:
+
    ```
    NEXT_PUBLIC_SUPABASE_URL = your_supabase_url
    NEXT_PUBLIC_SUPABASE_ANON_KEY = your_supabase_anon_key
@@ -93,16 +95,19 @@ vercel --prod
 ## Common Issues
 
 ### Build Fails
+
 - Check build logs in Vercel dashboard
 - Ensure no TypeScript errors: `npm run build` locally
 - Verify all dependencies in package.json
 
 ### Environment Variables Not Working
+
 - Ensure they're added in Vercel dashboard
 - Redeploy after adding variables
 - Check spelling and format
 
 ### Supabase Connection Error
+
 - Verify environment variables are correct
 - Ensure no extra spaces in values
 - Check Supabase project is active
@@ -110,6 +115,7 @@ vercel --prod
 ## Automatic Deployments
 
 After initial setup, Vercel will automatically deploy:
+
 - **Every push to main branch** → Production
 - **Every pull request** → Preview deployment
 

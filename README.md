@@ -24,6 +24,7 @@ Divya Yatra is a full-stack web platform designed specifically for managing holy
 ## 🛠️ Tech Stack
 
 ### Frontend
+
 - **Next.js 16** (App Router)
 - **TypeScript** - Type safety
 - **Tailwind CSS** - Styling
@@ -32,6 +33,7 @@ Divya Yatra is a full-stack web platform designed specifically for managing holy
 - **Lucide Icons** - Icon system
 
 ### Backend & Services
+
 - **Supabase** - Backend as a Service
   - PostgreSQL database
   - Authentication
@@ -40,6 +42,7 @@ Divya Yatra is a full-stack web platform designed specifically for managing holy
   - Realtime subscriptions
 
 ### Hosting
+
 - **Vercel** - Frontend hosting (free)
 - **Supabase** - Backend (free tier)
 
@@ -68,12 +71,14 @@ npm install
 ### 3. Setup Supabase
 
 #### Create a Supabase Project
+
 1. Go to [supabase.com](https://supabase.com)
 2. Create a new project
 3. Wait for the database to be ready
 4. Copy your project URL and anon key
 
 #### Execute Database Schema
+
 1. Open Supabase SQL Editor
 2. Copy the entire contents from `DATABASE_SCHEMA.md`
 3. Execute each section in order
@@ -118,37 +123,37 @@ WHERE id = (SELECT id FROM auth.users WHERE email = 'your-email@example.com');
 \`\`\`
 divya-yatra/
 ├── app/
-│   ├── auth/              # Login/Register
-│   ├── user/              # User dashboard
-│   ├── admin/             # Admin modules
-│   │   ├── dashboard/     # Admin overview
-│   │   ├── site-manager/  # Content management
-│   │   ├── trips/         # Trip CRUD
-│   │   ├── bookings/      # Booking approvals
-│   │   ├── payments/      # QR & payment mgmt
-│   │   ├── users/         # User management
-│   │   └── calendar/      # Calendar view
-│   ├── trips/             # Trip listing & details
-│   ├── about/             # About page
-│   ├── contact/           # Contact page
-│   ├── calendar/          # Public calendar
-│   ├── layout.tsx         # Root layout
-│   └── page.tsx           # Homepage
+│ ├── auth/ # Login/Register
+│ ├── user/ # User dashboard
+│ ├── admin/ # Admin modules
+│ │ ├── dashboard/ # Admin overview
+│ │ ├── site-manager/ # Content management
+│ │ ├── trips/ # Trip CRUD
+│ │ ├── bookings/ # Booking approvals
+│ │ ├── payments/ # QR & payment mgmt
+│ │ ├── users/ # User management
+│ │ └── calendar/ # Calendar view
+│ ├── trips/ # Trip listing & details
+│ ├── about/ # About page
+│ ├── contact/ # Contact page
+│ ├── calendar/ # Public calendar
+│ ├── layout.tsx # Root layout
+│ └── page.tsx # Homepage
 ├── components/
-│   ├── ui/                # shadcn components
-│   ├── site/              # Navbar, Footer
-│   ├── trips/             # Trip cards
-│   ├── booking/           # Booking forms
-│   ├── chat/              # Group chat
-│   └── admin/             # Admin components
+│ ├── ui/ # shadcn components
+│ ├── site/ # Navbar, Footer
+│ ├── trips/ # Trip cards
+│ ├── booking/ # Booking forms
+│ ├── chat/ # Group chat
+│ └── admin/ # Admin components
 ├── lib/
-│   ├── supabase/          # Supabase clients
-│   ├── auth.ts            # Auth helpers
-│   ├── database.types.ts  # Type definitions
-│   └── utils.ts           # Utilities
-├── public/                # Static assets
-├── middleware.ts          # Auth middleware
-├── DATABASE_SCHEMA.md     # Complete DB schema
+│ ├── supabase/ # Supabase clients
+│ ├── auth.ts # Auth helpers
+│ ├── database.types.ts # Type definitions
+│ └── utils.ts # Utilities
+├── public/ # Static assets
+├── middleware.ts # Auth middleware
+├── DATABASE_SCHEMA.md # Complete DB schema
 └── README.md
 \`\`\`
 
@@ -171,12 +176,15 @@ divya-yatra/
 ## 🔐 Security Features
 
 ### Row Level Security (RLS)
+
 All tables have RLS policies:
+
 - Users can only view/edit their own data
 - Admins have full access
 - Public data is read-only for guests
 
 ### Authentication
+
 - Secure email/password auth via Supabase
 - Role-based access control (user/admin)
 - Protected routes with middleware
@@ -184,6 +192,7 @@ All tables have RLS policies:
 ## 📱 Features
 
 ### For Public Users
+
 1. Browse trips
 2. View trip details with itinerary
 3. Register account
@@ -192,6 +201,7 @@ All tables have RLS policies:
 6. Join group chat (after approval)
 
 ### For Administrators
+
 1. **Website Manager** - Edit all content
 2. **Trip Manager** - CRUD operations
 3. **Booking Manager** - Approve/reject bookings
@@ -234,7 +244,7 @@ See `DATABASE_SCHEMA.md` for complete database structure and setup instructions.
 
 **Built with 🙏 for spiritual journeys**
 
-*Divya Yatra - Connecting devotees with divine destinations*
+_Divya Yatra - Connecting devotees with divine destinations_
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
