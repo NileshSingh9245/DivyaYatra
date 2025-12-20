@@ -27,12 +27,12 @@ export default function BookingsManagerPage() {
   const fetchBookings = async () => {
     setLoading(true)
     
-    // Fetch bookings with proper foreign key syntax
+    // Fetch bookings with proper foreign key syntax (profiles table doesn't have email - it's in auth.users)
     const { data, error } = await supabase
       .from('bookings')
       .select(`
         *,
-        user:profiles!user_id(name, email, phone),
+        user:profiles!user_id(name, phone),
         trip:trips!trip_id(title, holy_place, start_date)
       `)
       .order('created_at', { ascending: false })
@@ -122,7 +122,7 @@ export default function BookingsManagerPage() {
                       <TableCell>
                         <div>
                           <p className="font-medium">{booking.user?.name || 'N/A'}</p>
-                          <p className="text-sm text-muted-foreground">{booking.user?.email || 'N/A'}</p>
+                          <p className="text-sm text-muted-foreground">{booking.user?.phone || 'N/A'}</p>
                         </div>
                       </TableCell>
                       <TableCell>
@@ -205,8 +205,8 @@ export default function BookingsManagerPage() {
                 <div>
                   <h3 className="font-semibold mb-2">User Information</h3>
                   <p className="text-sm"><strong>Name:</strong> {selectedBooking.user?.name || 'N/A'}</p>
-                  <p className="text-sm"><strong>Email:</strong> {selectedBooking.user?.email || 'N/A'}</p>
                   <p className="text-sm"><strong>Phone:</strong> {selectedBooking.user?.phone || 'N/A'}</p>
+                  <p className="text-sm"><strong>User ID:</strong> {selectedBooking.user_id?.slice(0, 8)}...</p>
                 </div>
                 <div>
                   <h3 className="font-semibold mb-2">Trip Information</h3>
