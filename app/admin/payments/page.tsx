@@ -8,13 +8,23 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { toast } from 'sonner'
-import { Loader2, Upload, QrCode } from 'lucide-react'
+import { Loader2, Upload, QrCode, ArrowLeft } from 'lucide-react'
+import Link from 'next/link'
 
 export default function PaymentsManagerPage() {
   const [loading, setLoading] = useState(false)
   const [settings, setSettings] = useState<Record<string, string>>({})
   const [uploading, setUploading] = useState(false)
   const supabase = createClient()
+
+  const BackButton = () => (
+    <Link href="/admin">
+      <Button variant="ghost" size="sm" className="mb-4">
+        <ArrowLeft className="mr-2 h-4 w-4" />
+        Back to Dashboard
+      </Button>
+    </Link>
+  )
 
   useEffect(() => {
     fetchSettings()
@@ -77,6 +87,15 @@ export default function PaymentsManagerPage() {
     const formData = new FormData(e.currentTarget)
     const instructions = formData.get('instructions')
 
+  const BackButton = () => (
+    <Link href="/admin">
+      <Button variant="ghost" size="sm" className="mb-4">
+        <ArrowLeft className="mr-2 h-4 w-4" />
+        Back to Dashboard
+      </Button>
+    </Link>
+  )
+
     try {
       const { error } = await supabase
         .from('site_settings')
@@ -95,6 +114,7 @@ export default function PaymentsManagerPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
+      <BackButton />
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-foreground mb-2">Payment Manager</h1>
         <p className="text-muted-foreground">

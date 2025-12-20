@@ -8,12 +8,22 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { toast } from 'sonner'
 import { format } from 'date-fns'
-import { Shield, User } from 'lucide-react'
+import { Shield, User, ArrowLeft } from 'lucide-react'
+import Link from 'next/link'
 
 export default function UsersManagerPage() {
   const [users, setUsers] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const supabase = createClient()
+
+  const BackButton = () => (
+    <Link href="/admin">
+      <Button variant="ghost" size="sm" className="mb-4">
+        <ArrowLeft className="mr-2 h-4 w-4" />
+        Back to Dashboard
+      </Button>
+    </Link>
+  )
 
   useEffect(() => {
     fetchUsers()
@@ -51,6 +61,7 @@ export default function UsersManagerPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
+      <BackButton />
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-foreground mb-2">User Manager</h1>
         <p className="text-muted-foreground">Manage user accounts and permissions</p>

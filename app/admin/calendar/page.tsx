@@ -1,7 +1,9 @@
 import { createClient } from '@/lib/supabase/server'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { format, startOfMonth, endOfMonth, eachDayOfInterval } from 'date-fns'
-import { Calendar } from 'lucide-react'
+import { Calendar, ArrowLeft } from 'lucide-react'
+import Link from 'next/link'
+import { Button } from '@/components/ui/button'
 
 export default async function CalendarManagerPage() {
   const supabase = await createClient()
@@ -20,6 +22,12 @@ export default async function CalendarManagerPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
+      <Link href="/admin">
+        <Button variant="ghost" size="sm" className="mb-4">
+          <ArrowLeft className="mr-2 h-4 w-4" />
+          Back to Dashboard
+        </Button>
+      </Link>
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-foreground mb-2">Calendar Manager</h1>
         <p className="text-muted-foreground">View and manage trip schedules</p>

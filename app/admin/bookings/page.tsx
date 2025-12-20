@@ -9,8 +9,9 @@ import { Badge } from '@/components/ui/badge'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { toast } from 'sonner'
 import { format } from 'date-fns'
-import { CheckCircle, XCircle, Eye } from 'lucide-react'
+import { CheckCircle, XCircle, Eye, ArrowLeft } from 'lucide-react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import Link from 'next/link'
 
 export default function BookingsManagerPage() {
   const [bookings, setBookings] = useState<any[]>([])
@@ -40,17 +41,21 @@ export default function BookingsManagerPage() {
 
   const updateBookingStatus = async (bookingId: string, status: string) => {
     try {
-      const { error } = await supabase
+      console.log('Updating booking:', bookingId, 'to status:', status)
+      const { data, error } = await supabase
         .from('bookings')
         .update({ status })
         .eq('id', bookingId)
 
+      console.log('Update result:', { data, error })
+
       if (error) throw error
-      toast.success(`Booking ${status}`)
+      toast.success(`Booking ${status}!`)
       fetchBookings()
       setSelectedBooking(null)
     } catch (error: any) {
-      toast.error(error.message)
+      console.error('Update error:', error)
+      toast.error(`Failed to update: ${error.message}`)
     }
   }
 
@@ -61,6 +66,10 @@ export default function BookingsManagerPage() {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="mb-8">
+        <Link href="/admin" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-4">
+          <ArrowLeft className="h-4 w-4 mr-2" />
+          Back to Dashboard
+        </Link>
         <h1 className="text-3xl font-bold text-foreground mb-2">Booking Manager</h1>
         <p className="text-muted-foreground">Manage all trip bookings and approvals</p>
       </div>

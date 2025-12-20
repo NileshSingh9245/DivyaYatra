@@ -10,6 +10,8 @@ import { Switch } from '@/components/ui/switch'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
+import { ArrowLeft } from 'lucide-react'
+import Link from 'next/link'
 
 export default async function NavigationManagerPage() {
   await requireAdmin()
@@ -88,6 +90,12 @@ export default async function NavigationManagerPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
+      <Link href="/admin">
+        <Button variant="ghost" size="sm" className="mb-4">
+          <ArrowLeft className="mr-2 h-4 w-4" />
+          Back to Dashboard
+        </Button>
+      </Link>
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-foreground mb-2">Navigation Manager</h1>
         <p className="text-muted-foreground">

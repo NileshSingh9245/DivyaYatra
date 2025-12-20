@@ -40,7 +40,7 @@ export default async function AdminDashboard() {
   const adminModules = [
     {
       title: 'Website Manager',
-      description: 'Edit homepage, SEO, navbar, footer content',
+      description: 'Edit YOUR website: homepage text, SEO, contact info, social links',
       href: '/admin/site-manager',
       icon: '🎨',
     },

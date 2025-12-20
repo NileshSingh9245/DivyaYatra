@@ -12,7 +12,8 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { toast } from 'sonner'
 import { format } from 'date-fns'
-import { Plus, Edit, Trash2, Upload } from 'lucide-react'
+import { Plus, Edit, Trash2, Upload, ArrowLeft } from 'lucide-react'
+import Link from 'next/link'
 
 export default function TripsManagerPage() {
   const [trips, setTrips] = useState<any[]>([])

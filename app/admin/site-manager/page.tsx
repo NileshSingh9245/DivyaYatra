@@ -9,7 +9,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { createClient } from '@/lib/supabase/client'
 import { toast } from 'sonner'
-import { Loader2 } from 'lucide-react'
+import { Loader2, ArrowLeft } from 'lucide-react'
+import Link from 'next/link'
 
 export default function SiteManagerPage() {
   const [loading, setLoading] = useState(false)
@@ -65,10 +66,14 @@ export default function SiteManagerPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
+      <Link href="/admin" className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-4">
+        <ArrowLeft className="h-4 w-4 mr-2" />
+        Back to Dashboard
+      </Link>
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-foreground mb-2">Website Manager</h1>
         <p className="text-muted-foreground">
-          Manage all website content, SEO, and appearance
+          Customize YOUR Divya Yatra website: homepage content, SEO settings, contact details, and social media links
         </p>
       </div>
 
